@@ -27,12 +27,14 @@
 x-superset-user: &superset-user root
 x-superset-volumes: &superset-volumes
   # /app/pythonpath_docker will be appended to the PYTHONPATH in the final container
+  # NOTE (id-number-format): host bind-mounts of ./superset, ./superset-core and
+  # ./superset-frontend were removed. They shadowed the image's pre-built
+  # frontend assets (/app/superset/static/assets, incl. the Indonesian
+  # rb/jt/M/T number-format patch) with the host source tree, which has no
+  # built assets — causing 404s (e.g. /static/service-worker.js) and a blank
+  # login page. Run the image's built code as-is; only config is mounted.
   - ./docker:/app/docker
-  - ./superset:/app/superset
-  - ./superset-core:/app/superset-core
-  - ./superset-frontend:/app/superset-frontend
   - superset_home:/app/superset_home
-  - ./tests:/app/tests
   - superset_data:/app/data
 x-common-build: &common-build
   context: .

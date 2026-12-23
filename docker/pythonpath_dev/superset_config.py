@@ -111,10 +111,9 @@ CELERY_CONFIG = CeleryConfig
 D3_FORMAT = {
     "decimal": ",",
     "thousands": ".",
-    "grouping": [3, 3, 3],
-    "monetary": True,
-    "percent": True,
-    "short": True,
+    "grouping": [3],
+    "currency": ["$", ""],
+    "minus": "-",
 }
 
 FEATURE_FLAGS = {"ALERT_REPORTS": True, "DATASET_FOLDERS": True}
